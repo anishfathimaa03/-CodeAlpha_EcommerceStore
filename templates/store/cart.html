@@ -1,0 +1,37 @@
+{% extends 'store/base.html' %}
+{% block title %}Your Cart - ShopAlpha{% endblock %}
+{% block content %}
+<div class="page-header"><h1>🛒 Your Shopping Cart</h1></div>
+<div class="cart-container">
+{% if items %}
+    {% for item in items %}
+    <div class="cart-item">
+        <div class="cart-item-img">
+            {% if item.product.image %}<img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+            {% else %}🛍️{% endif %}
+        </div>
+        <div class="cart-item-info">
+            <h3>{{ item.product.name }}</h3>
+            <div class="price">₹{{ item.product.price }} × {{ item.quantity }} = <strong>₹{{ item.get_total }}</strong></div>
+        </div>
+        <a href="{% url 'remove_from_cart' item.pk %}" class="btn btn-gray" onclick="return confirm('Remove this item?')">✕ Remove</a>
+    </div>
+    {% endfor %}
+    <div class="cart-total" style="margin-top:1.5rem">
+        <h3>Order Summary</h3>
+        <div class="total-line"><span>Total</span><span>₹{{ total }}</span></div>
+        <a href="{% url 'checkout' %}" class="btn btn-green" style="display:block;text-align:center;margin-top:1rem;padding:14px;font-size:1.1rem">
+            ✅ Proceed to Checkout
+        </a>
+        <a href="{% url 'product_list' %}" style="display:block;text-align:center;margin-top:0.8rem;color:#666;text-decoration:none">← Continue Shopping</a>
+    </div>
+{% else %}
+    <div class="empty-cart">
+        <i class="fas fa-shopping-cart"></i>
+        <h2>Your cart is empty</h2>
+        <p style="margin:1rem 0">Start adding some products!</p>
+        <a href="{% url 'product_list' %}" class="btn btn-red">Browse Products</a>
+    </div>
+{% endif %}
+</div>
+{% endblock %}

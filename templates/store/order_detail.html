@@ -1,0 +1,36 @@
+{% extends 'store/base.html' %}
+{% block title %}Order #{{ order.id }} - ShopAlpha{% endblock %}
+{% block content %}
+<div class="page-header"><h1>Order #{{ order.id }}</h1></div>
+<div class="orders-container">
+    <div class="order-card">
+        <div class="order-header">
+            <div>
+                <strong>Placed on {{ order.created_at|date:"d M Y" }}</strong>
+            </div>
+            <span class="status-badge status-{{ order.status }}">{{ order.get_status_display }}</span>
+        </div>
+        <p style="margin-bottom:1rem"><strong>Shipping to:</strong> {{ order.shipping_address }}</p>
+        <table class="order-items-table">
+            <thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+            <tbody>
+            {% for item in order.items.all %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.price }}</td>
+                <td>₹{{ item.get_total }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr><td colspan="3"><strong>Grand Total</strong></td><td><strong>₹{{ order.total_price }}</strong></td></tr>
+            </tfoot>
+        </table>
+        <div style="margin-top:1.5rem;display:flex;gap:1rem">
+            <a href="{% url 'order_list' %}" class="btn" style="background:#f0f0f0;color:#333">← All Orders</a>
+            <a href="{% url 'product_list' %}" class="btn btn-red">Continue Shopping</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

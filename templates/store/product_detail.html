@@ -1,0 +1,47 @@
+{% extends 'store/base.html' %}
+{% block title %}{{ product.name }} - ShopAlpha{% endblock %}
+{% block content %}
+<div class="product-detail">
+    <div class="product-detail-grid">
+        <div class="product-detail-img">
+            {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}🛍️{% endif %}
+        </div>
+        <div class="product-detail-info">
+            <div class="category-tag">📁 {{ product.category.name }}</div>
+            <h1>{{ product.name }}</h1>
+            <div class="price">₹{{ product.price }}</div>
+            <p class="description">{{ product.description }}</p>
+            {% if product.stock > 0 %}
+                <div class="stock-info">✅ In Stock ({{ product.stock }} available)</div>
+                <a href="{% url 'add_to_cart' product.pk %}" class="btn btn-red" style="display:block;text-align:center;padding:14px;font-size:1.1rem">
+                    🛒 Add to Cart
+                </a>
+            {% else %}
+                <div style="color:#e74c3c;font-weight:600;margin-bottom:1rem">❌ Out of Stock</div>
+            {% endif %}
+            <a href="{% url 'product_list' %}" style="display:block;text-align:center;margin-top:1rem;color:#666;text-decoration:none">← Back to products</a>
+        </div>
+    </div>
+</div>
+{% if related %}
+<div class="related-section">
+    <h2 class="section-title">Related Products</h2>
+    <div class="products-grid">
+        {% for p in related %}
+        <div class="product-card">
+            <div class="product-img">{% if p.image %}<img src="{{ p.image.url }}" alt="{{ p.name }}">{% else %}🛍️{% endif %}</div>
+            <div class="product-info">
+                <div class="product-name">{{ p.name }}</div>
+                <div class="product-price">₹{{ p.price }}</div>
+                <div class="product-actions">
+                    <a href="{% url 'product_detail' p.pk %}" class="btn" style="background:#f0f0f0;color:#333">View</a>
+                    <a href="{% url 'add_to_cart' p.pk %}" class="btn btn-red">Add</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}
